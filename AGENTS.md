@@ -4,6 +4,7 @@
 
 - **thicket** puts an AI agent on every system the operator runs, reachable from Slack
   or from Claude Code, and able to reach each other. See [README.md](README.md).
+- thicket is part of [Steading](https://github.com/steading-ai/wiki/blob/main/pages/steading.md) and is dormant: built, with nobody working on it. This repository is the reference implementation of [thicket](https://github.com/steading-ai/wiki/blob/main/pages/thicket.md), which lets agents communicate and delegate to one another; the wiki page says how it fits into the suite.
 - An agent is a `(host, unix user)` pair — a trust boundary, not a personality. The
   roster grows when a new blast radius is needed, never when a new skill is.
 - [docs/vision.md](docs/vision.md) is binding. It settles most design arguments before
@@ -69,12 +70,7 @@ extension) regenerates it, and Renovate does so on every action bump. `pnpm lint
 covers the Go module too — `gofmt -l` over `netd/`, then `go vet` — so `go test` is
 not the only thing that reads it.
 
-A tag is a release. Pushing `v*` runs the same gate, then builds one archive per fleet
-platform — `bin/` holding all four executables — attests them, and creates the release;
-`.github/workflows/verify-release.yml` then installs it the way an agent account does,
-and can be dispatched by hand against any tag. Deploying is repinning:
-`mise use -g github:ivy/thicket@1.2.3`. Build provenance needs the repository to be
-public — see [#15](https://github.com/ivy/thicket/issues/15).
+A tag is a release. Pushing `v*` runs the same gate, then builds one archive per fleet platform — `bin/` holding all four executables — attests them, and creates the release; `.github/workflows/verify-release.yml` then installs it the way an agent account does, and can be dispatched by hand against any tag. Deploying is repinning: `mise use -g github:steading-ai/thicket@1.2.3`. Build provenance needs the repository to be public — see [#15](https://github.com/steading-ai/thicket/issues/15).
 
 Two traps worth knowing:
 
@@ -86,9 +82,7 @@ Two traps worth knowing:
 
 ## Change hygiene
 
-- The work queue is [GitHub issues](https://github.com/ivy/thicket/issues). Read
-  [PROMPT.md](PROMPT.md) if you are working it: one issue per iteration, assign yourself
-  before starting, check an acceptance box only against observed behaviour.
+- The work queue is [GitHub issues](https://github.com/steading-ai/thicket/issues). Read [PROMPT.md](PROMPT.md) if you are working it: one issue per iteration, assign yourself before starting, check an acceptance box only against observed behaviour.
 - **Never run `thicket provision`.** It mutates a live Slack workspace against a Tier 1
   rate limit and needs a browser reinstall no automation can perform. Change the
   renderer, land it, and say a provision is owed.
@@ -103,8 +97,7 @@ Two traps worth knowing:
 
 ## Deeper docs
 
-- [GitHub issues](https://github.com/ivy/thicket/issues) — the work queue. A `blocked`
-  label means the operator must act before that one can move.
+- [GitHub issues](https://github.com/steading-ai/thicket/issues) — the work queue. A `blocked` label means the operator must act before that one can move.
 - [docs/reference.md](docs/reference.md) — runtime topology, conventions, and hard-won
   external facts (Slack API quirks, A2A semantics).
 - [docs/phone-bridge.md](docs/phone-bridge.md) — the phone bridge design the `M0`–`M3`

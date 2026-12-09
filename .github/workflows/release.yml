@@ -1,5 +1,5 @@
 # A tag becomes attested artifacts. Deploying thicket is repinning
-# (`mise use -g github:ivy/thicket@1.2.3`), so the only thing this has to
+# (`mise use -g github:steading-ai/thicket@1.2.3`), so the only thing this has to
 # produce is one archive per platform that mise can find, verify and unpack.
 name: release
 

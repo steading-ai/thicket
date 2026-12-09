@@ -1,14 +1,6 @@
 # ConversationRelay recordings
 
-Real calls, recorded on the wire by the M0 spike (`spikes/conversationrelay/`,
-[#19](https://github.com/ivy/thicket/issues/19)) on 2026-08-30 with
-`transcriptionProvider="Deepgram" speechModel="flux" partialPrompts="true"
-dtmfDetection="true" interruptible="any" reportInputDuringAgentSpeech="any"
-events="speaker-events tokens-played"` and a `welcomeGreeting` — except the two
-`dial-string-*` recordings, which have no greeting at all. The caller on every
-recording is Twilio itself — the number dialled from the same number, the caller leg
-running `<Say>`, `<Play digits>` and `<Pause>` — so the speech is a TTS voice on a
-clean line, not a person in a car.
+Real calls, recorded on the wire by the M0 spike (`spikes/conversationrelay/`, [#19](https://github.com/steading-ai/thicket/issues/19)) on 2026-08-30 with `transcriptionProvider="Deepgram" speechModel="flux" partialPrompts="true" dtmfDetection="true" interruptible="any" reportInputDuringAgentSpeech="any" events="speaker-events tokens-played"` and a `welcomeGreeting` — except the two `dial-string-*` recordings, which have no greeting at all. The caller on every recording is Twilio itself — the number dialled from the same number, the caller leg running `<Say>`, `<Play digits>` and `<Pause>` — so the speech is a TTS voice on a clean line, not a person in a car.
 
 One JSON object per line, in arrival order, each with the wall-clock `t` and `ms`
 since the spike started. `dir` says what it is:
