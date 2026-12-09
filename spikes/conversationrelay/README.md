@@ -1,9 +1,6 @@
 # ConversationRelay spike
 
-Scratch code for [#19](https://github.com/ivy/thicket/issues/19): a peer that speaks
-Twilio ConversationRelay well enough to record what actually happens on the wire.
-Nothing here ships or survives into `apps/phone`; the recordings it produced live in
-`tests/fixtures/conversationrelay/` and the answers in `docs/reference.md`.
+Scratch code for [#19](https://github.com/steading-ai/thicket/issues/19): a peer that speaks Twilio ConversationRelay well enough to record what actually happens on the wire. Nothing here ships or survives into `apps/phone`; the recordings it produced live in `tests/fixtures/conversationrelay/` and the answers in `docs/reference.md`.
 
 ## Run
 

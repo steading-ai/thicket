@@ -7,8 +7,8 @@ summary: >-
   Thicket runs AI agents on the systems you operate. Each agent is a Claude Code session bound to
   one unix account on one host, so what that account can touch is what the agent can touch. An agent
   is reachable from a Slack thread, a phone call, Claude Code, or a shell script, and each of those
-  reaches it through the same A2A interface. It is early: one operator runs it, with four agents on
-  a home server, and there is no installer yet.
+  reaches it through the same A2A interface. It is dormant: it is built, nobody is working on it, and
+  there is no installer yet.
 fit: >-
   Thicket suits one operator who runs their own machines and wants a standing agent in each account,
   reachable when away from the keyboard. It needs a Tailscale network with ACL tags the operator

@@ -1,8 +1,6 @@
 # Reference
 
-Runtime shape, the conventions every component follows, and facts about upstream
-systems that were expensive to learn. The work queue itself lives in
-[GitHub issues](https://github.com/ivy/thicket/issues).
+Runtime shape, the conventions every component follows, and facts about upstream systems that were expensive to learn. The work queue itself lives in [GitHub issues](https://github.com/steading-ai/thicket/issues).
 
 ## Architecture summary
 
@@ -37,11 +35,7 @@ run time there is no shared config: each agent serves its own `AgentCard`.
 - Agents run as systemd **user** units in their own accounts, named
   `thicket-<component>.service`. No `%i` templates — the unix user is the
   instance.
-- The edge — the Slack and phone bridges, and their `netd`s — runs as **system**
-  units under dedicated system accounts, with `XDG_CONFIG_HOME` pointed under
-  `/etc`, secrets supplied by `LoadCredential`, and `PrivateNetwork` so only
-  `netd` sees the network. [deploy/README.md](../deploy/README.md) has the
-  shape; the operator's Ansible carries the units.
+- The edge — the Slack and phone bridges, and their `netd`s — runs as **system** units under dedicated system accounts, with `XDG_CONFIG_HOME` pointed under `/etc`, secrets supplied by `LoadCredential`, and `PrivateNetwork` so only `netd` sees the network. [deploy/README.md](../deploy/README.md) has the shape; until `thicket install` exists, you install the units yourself.
 - Every generated artifact is reproducible from `agents.yaml`. If something must be
   hand-edited after generation, that is a bug in the generator.
 - Outbound traffic leaves an account through its own `netd`, which admits only the

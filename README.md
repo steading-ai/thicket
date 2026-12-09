@@ -12,9 +12,7 @@ Each agent is a Claude Code session bound to one unix account on one host. It sp
 [A2A](https://a2a-protocol.org) over your tailnet and appears in Slack as its own app
 with a native agent surface. Adding an agent is a config change plus a provisioning run.
 
-This is one operator's fleet, built in the open. Issues and questions are welcome;
-the [roadmap](docs/roadmap.md) is the operator's, and [docs/vision.md](docs/vision.md)
-is the argument behind it.
+thicket is part of [Steading](https://github.com/steading-ai/wiki/blob/main/pages/steading.md), built in the open in the [steading-ai](https://github.com/steading-ai) organization. Within Steading, [thicket](https://github.com/steading-ai/wiki/blob/main/pages/thicket.md) is connective tissue between agents: it lets them communicate and delegate to one another. This repository is its reference implementation. Issues and questions are welcome; the [roadmap](docs/roadmap.md) says the order its work lands in, and [docs/vision.md](docs/vision.md) is the argument behind it.
 
 ```
 Slack ────────► slack ──┐
@@ -50,34 +48,15 @@ See [docs/vision.md](docs/vision.md) for the full rationale.
 
 ## Status
 
-Running, for one operator, on a home server: four agents, each its own unix
-account with `agentd` and `netd`, plus the Slack and phone bridges as system
-units under dedicated accounts. The Slack surface — DMs, mentions, threads,
-streamed answers with a step timeline, attachments, questions with buttons,
-reactions, routines and one-shot schedules — works end to end. The phone bridge
-is the second surface: a call authenticates on an 8-digit PIN keyed at connect,
-picks an agent by name, and holds a session that survives a dropped call. Both
-run on the server and are reached with the laptop closed.
+thicket is dormant: it is built, and nobody is working on it. The need it serves remains, and the [wiki](https://github.com/steading-ai/wiki/blob/main/pages/thicket.md#direction) has its direction within Steading.
 
-Deployment is by attested release: a tag push publishes per-platform archives,
-and a host installs one by verifying its provenance and unpacking it — the
-operator's own deployment does this from Ansible. There is no `thicket install`
-yet ([#16](https://github.com/ivy/thicket/issues/16)), so a host still needs its
-own unit files; [deploy/](deploy/) has the reference set. `provision` runs from
-a workstation, not from a deployed account
-([#85](https://github.com/ivy/thicket/issues/85)). The laptop rig in
-[deploy/dev/](deploy/dev/) stands in for netd where there is no tailnet.
+A deployment runs each agent in its own unix account with `agentd` and `netd`, and the Slack and phone bridges as system units under dedicated accounts. The Slack surface — DMs, mentions, threads, streamed answers with a step timeline, attachments, questions with buttons, reactions, routines and one-shot schedules — works end to end. The phone bridge is the second surface: a call authenticates on an 8-digit PIN keyed at connect, picks an agent by name, and holds a session that survives a dropped call. Both run on a server, so you reach your agents with the laptop closed.
 
-What is ahead is trust, not reach: approvals for the acts an agent may not take
-alone ([#10](https://github.com/ivy/thicket/issues/10)), privilege where a
-deployed agent's job needs it ([#91](https://github.com/ivy/thicket/issues/91)),
-and the surface bugs that still produce a moment of "what is it doing?" — see
-the [roadmap](docs/roadmap.md).
+Deployment is by attested release: a tag push publishes per-platform archives, and a host installs one by verifying its provenance and unpacking it. There is no `thicket install` yet ([#16](https://github.com/steading-ai/thicket/issues/16)), so a host still needs its own unit files; [deploy/](deploy/) has the reference set. `provision` runs from a workstation, not from a deployed account ([#85](https://github.com/steading-ai/thicket/issues/85)). The laptop rig in [deploy/dev/](deploy/dev/) stands in for netd where there is no tailnet.
 
-Work is tracked in [GitHub issues](https://github.com/ivy/thicket/issues).
-[docs/reference.md](docs/reference.md) has the runtime topology and the hard-won facts
-about the APIs involved. [AGENTS.md](AGENTS.md) is the map for anyone (or any agent)
-working in the repo.
+What remains is trust, not reach: approvals for the acts an agent may not take alone ([#10](https://github.com/steading-ai/thicket/issues/10)), privilege where a deployed agent's job needs it ([#91](https://github.com/steading-ai/thicket/issues/91)), and the surface bugs that still produce a moment of "what is it doing?" — see the [roadmap](docs/roadmap.md).
+
+Work is tracked in [GitHub issues](https://github.com/steading-ai/thicket/issues). [docs/reference.md](docs/reference.md) has the runtime topology and the hard-won facts about the APIs involved. [AGENTS.md](AGENTS.md) is the map for anyone (or any agent) working in the repo.
 
 ## Requirements
 
@@ -91,6 +70,10 @@ working in the repo.
 - Claude Code authenticated in each agent's unix account. Sessions inherit that
   account's own credentials; anything else they need is named in `env_passthrough`
   in the account's `agentd.json`.
+
+## Contributing
+
+Steading's [contributing guide](https://github.com/steading-ai/wiki/blob/main/pages/contributing.md) says where to talk, how to send work, and how to report a vulnerability, and [governance](https://github.com/steading-ai/wiki/blob/main/pages/governance.md) says how decisions get made.
 
 ## License
 

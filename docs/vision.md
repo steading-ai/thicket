@@ -2,24 +2,13 @@
 
 ## The goal
 
-An agent on every system I operate — reachable wherever I am, responsive to events I
-never see.
+An agent on every system you operate — reachable wherever you are, responsive to events you never see.
 
-I work across a laptop and a home server with several unix accounts. Each of those
-contexts has standing work — patching and health monitoring, building services,
-dependency maintenance, media management, personal data in a calendar and an Obsidian
-vault, an email inbox. Today that work either happens by hand or happens in a Claude
-Code session I have to be sitting in front of.
+Say you work across a laptop and a home server with several unix accounts. Each of those contexts has standing work — patching and health monitoring, building services, dependency maintenance, media management, personal data in a calendar and an Obsidian vault, an email inbox. Without thicket, that work either happens by hand or happens in a Claude Code session you have to be sitting in front of.
 
-thicket makes each of those contexts a persistent, addressable agent. I reach it from
-Slack on my phone or from Claude Code on my laptop, and it is the same agent with the
-same memory either way. Agents reach each other directly when a task spans contexts.
+thicket makes each of those contexts a persistent, addressable agent. You reach it from Slack on your phone or from Claude Code on your laptop, and it is the same agent with the same memory either way. Agents reach each other directly when a task spans contexts.
 
-Little of that standing work begins with me typing. It begins when a dependency bot
-opens a PR, when an exception tracker files a new issue, when a charge posts, when next
-week's calendar firms up. An agent answers three kinds of trigger — a person on a human
-surface, the clock, and an event from the world — and a context is only covered when
-all three can reach it.
+Little of that standing work begins with you typing. It begins when a dependency bot opens a PR, when an exception tracker files a new issue, when a charge posts, when next week's calendar firms up. An agent answers three kinds of trigger — a person on a human surface, the clock, and an event from the world — and a context is only covered when all three can reach it.
 
 ## Core principles
 
@@ -70,9 +59,7 @@ Sentry alerts — into `message/send` on the right agent, and carry task events 
 whatever needs them. Slack is the first bridge, not a privileged one; most of what its
 surface demands is presentation, not protocol.
 
-Machine events never ride through the human surface. An exception tracker posting into
-a channel is a notification for me, not an ingress for the fleet — chat as a shared bus
-invites exactly the mention loops and lost task state that A2A exists to avoid.
+Machine events never ride through the human surface. An exception tracker posting into a channel is a notification for a person, not an ingress for the fleet — chat as a shared bus invites exactly the mention loops and lost task state that A2A exists to avoid.
 
 Bridges hold no policy. When one event fans out into a pipeline — review, then
 refactor, then merge — that pipeline is an agent's job, delegated over A2A, because
@@ -126,9 +113,5 @@ bridge to serialize them.
   to keep that door open.
 - **Marketplace distribution.** These are internal Slack apps. Socket Mode is used
   deliberately, and Socket Mode apps cannot be listed in the Slack Marketplace.
-- **Replacing Claude Code.** Local interactive work stays local and interactive.
-  thicket makes those sessions reachable when I am not at the keyboard.
-- **A general agent platform.** Scope is one operator's systems and standing work —
-  including the external services that work runs against: a repo host, an exception
-  tracker, a bank, a subscription box. Features that only pay off at fleet sizes I
-  will never reach are out.
+- **Replacing Claude Code.** Local interactive work stays local and interactive. thicket makes those sessions reachable when you are not at the keyboard.
+- **A general agent platform.** Scope is one operator's systems and standing work — including the external services that work runs against: a repo host, an exception tracker, a bank, a subscription box. Features that only pay off at fleet sizes one operator will never reach are out.
