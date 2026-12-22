@@ -59,10 +59,10 @@ package is allowlisted to run install scripts without a reason beside it.
 Before landing anything: **build, test, lint — all three, from the repo root.**
 `.github/workflows/ci.yml` runs exactly those on every push to `main` and every pull
 request, in a `gate` job; a `workflows` job re-runs the workflow linter,
-[jactionlint](https://github.com/jdx/jactionlint) (syntax, expressions, shellcheck over
+[arbitre](https://github.com/jdx/arbitre) (syntax, expressions, shellcheck over
 every `run:`, template injection, over-broad permissions, and `uses:` pinned either to a
 commit SHA or to a tag that `.github/workflows/actions.lock` locks), with its online
-checks on. Its config is `.github/jactionlint.yaml`. It is also in `pnpm lint` and in the
+checks on. Its config is `.github/arbitre.yaml`. It is also in `pnpm lint` and in the
 pre-commit hook, so a workflow that would fail CI fails at the desk first. The
 `actions-lock` workflow fails when `actions.lock` no longer matches the workflows;
 `gh actions-lock` (the [github/gh-actions-lock](https://github.com/github/gh-actions-lock)

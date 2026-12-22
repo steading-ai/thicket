@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/jdx/jactionlint/main/schema/jactionlint-config.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/jdx/arbitre/main/schema/arbitre-config.json
 ignores:
   # Both run as a job of a caller (ci.yml, release.yml), which sets the
   # concurrency, or by hand. Inside a called workflow `github.workflow` names
