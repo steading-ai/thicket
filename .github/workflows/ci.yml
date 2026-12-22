@@ -35,6 +35,6 @@ jobs:
 
       # Online, so the checks that ask GitHub about each pinned action can
       # reach its API.
-      - run: jactionlint --online
+      - run: arbitre --online
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
