@@ -177,6 +177,14 @@ rm ~/.config/systemd/user/thicket-agentd.socket
 systemctl --user daemon-reload
 ```
 
+### A WireGuard port a router can forward
+
+tsnet picks the node's WireGuard UDP port afresh at every start, so a peer
+behind a NAT that defeats hole punching reaches it only through a DERP
+relay. `thicket-netd --wireguard-port N` fixes the port instead; forward
+that UDP port to the host and such a peer connects directly. Each netd on a
+host needs a port of its own. Without the flag, or with 0, tsnet chooses.
+
 ### Egress is deny-by-default
 
 netd's second socket is the way out for a process that has none of its own.
