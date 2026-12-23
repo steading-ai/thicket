@@ -41,6 +41,7 @@ var version = "0.0.0-dev"
 
 func main() {
 	configPath := flag.String("config", defaultConfigPath(), "path to netd config")
+	wgPort := flag.Uint("wireguard-port", 0, "UDP port the tailnet node's WireGuard listens on; 0 picks one at every start, and a fixed one is what a router can forward")
 	showVersion := flag.Bool("version", false, "print the release this binary was built from")
 	flag.Parse()
 	// Answered before the config is read: a binary should be identifiable
@@ -52,7 +53,11 @@ func main() {
 	}
 
 	logf := log.New(os.Stderr, "netd: ", log.LstdFlags|log.Lmsgprefix)
-	if err := run(context.Background(), *configPath, logf); err != nil {
+	port, err := wireguardPort(*wgPort)
+	if err != nil {
+		logf.Fatal(err)
+	}
+	if err := run(context.Background(), *configPath, port, logf); err != nil {
 		logf.Fatal(err)
 	}
 }
@@ -133,7 +138,31 @@ func verifyFunnel(status *ipnstate.Status, tag string) error {
 	return nil
 }
 
-func run(ctx context.Context, configPath string, logf *log.Logger) error {
+// wireguardPort checks the --wireguard-port value is a UDP port.
+func wireguardPort(n uint) (uint16, error) {
+	if n > 65535 {
+		return 0, fmt.Errorf("--wireguard-port %d is not a port from 0 to 65535", n)
+	}
+	return uint16(n), nil
+}
+
+// newTSNet is the tailnet node cfg describes. A wireguardPort of zero leaves
+// the UDP port to tsnet, which picks one at every start; a fixed one is what
+// a router can forward, so a peer behind a NAT that defeats hole punching
+// reaches the node directly instead of through a relay.
+func newTSNet(cfg *Config, authKey string, wireguardPort uint16, logf *log.Logger) *tsnet.Server {
+	return &tsnet.Server{
+		Dir:           cfg.StateDir,
+		Hostname:      cfg.Hostname,
+		AuthKey:       authKey,
+		AdvertiseTags: []string{cfg.Tag},
+		ControlURL:    cfg.ControlURL,
+		Port:          wireguardPort,
+		UserLogf:      logf.Printf,
+	}
+}
+
+func run(ctx context.Context, configPath string, wireguardPort uint16, logf *log.Logger) error {
 	cfg, err := loadConfig(configPath)
 	if err != nil {
 		return err
@@ -146,14 +175,7 @@ func run(ctx context.Context, configPath string, logf *log.Logger) error {
 		return fmt.Errorf("create state dir: %w", err)
 	}
 
-	ts := &tsnet.Server{
-		Dir:           cfg.StateDir,
-		Hostname:      cfg.Hostname,
-		AuthKey:       authKey,
-		AdvertiseTags: []string{cfg.Tag},
-		ControlURL:    cfg.ControlURL,
-		UserLogf:      logf.Printf,
-	}
+	ts := newTSNet(cfg, authKey, wireguardPort, logf)
 	defer ts.Close()
 
 	ctx, stop := signal.NotifyContext(ctx, syscall.SIGTERM, syscall.SIGINT)
