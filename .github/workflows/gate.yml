@@ -19,7 +19,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: jdx/mise-action@v3.6.3
+      - uses: jdx/mise-action@v5.6.2
 
       - name: Locate the pnpm store
         id: pnpm-store
