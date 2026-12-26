@@ -7,24 +7,24 @@ workflows:
         - 'actions/checkout@v7.0.1'
     '.github/workflows/ci.yml':
         - 'actions/checkout@v7.0.1'
-        - 'jdx/mise-action@v3.6.3'
+        - 'jdx/mise-action@v5.6.2'
     '.github/workflows/deploy-check.yml':
         - 'actions/checkout@v7.0.1'
-        - 'jdx/mise-action@v3.6.3'
+        - 'jdx/mise-action@v5.6.2'
     '.github/workflows/gate.yml':
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
-        - 'jdx/mise-action@v3.6.3'
+        - 'jdx/mise-action@v5.6.2'
     '.github/workflows/release.yml':
         - 'actions/attest-build-provenance@v4.2.2'
         - 'actions/checkout@v7.0.1'
-        - 'jdx/mise-action@v3.6.3'
+        - 'jdx/mise-action@v5.6.2'
     '.github/workflows/site.yml':
         - 'actions/checkout@v7.0.1'
         - 'steading-ai/stead.ing@76ad51fec7423ddd12bc2d7ada93e80b579c2727'
     '.github/workflows/verify-release.yml':
         - 'actions/checkout@v7.0.1'
-        - 'jdx/mise-action@v3.6.3'
+        - 'jdx/mise-action@v5.6.2'
 dependencies:
     'actions/attest-build-provenance@v4.2.2':
         ref: 'v4.2.2'
@@ -65,14 +65,14 @@ dependencies:
         repo_id: 496012378
         uses:
             - 'actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f'
-    'jdx/mise-action@v3.6.3':
-        ref: 'v3.6.3'
-        commit: 'sha1-5228313ee0372e111a38da051671ca30fc5a96db'
-        owner_id: 216188
-        repo_id: 738284564
     'jdx/mise-action@v5.2.7':
         ref: 'v5.2.7'
         commit: 'sha1-b44d12e7d0d8ee7461bb893e1b1993500433185b'
+        owner_id: 216188
+        repo_id: 738284564
+    'jdx/mise-action@v5.6.2':
+        ref: 'v5.6.2'
+        commit: 'sha1-409a78585f16b1cb5a75497118d8054c35839b01'
         owner_id: 216188
         repo_id: 738284564
     'steading-ai/stead.ing@76ad51fec7423ddd12bc2d7ada93e80b579c2727':
